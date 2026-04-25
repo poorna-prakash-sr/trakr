@@ -1,0 +1,5 @@
+pipeline: default
+artifacts:
+- name: model
+  path: ./temp/model.pkl
+  type: model

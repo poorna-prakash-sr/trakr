@@ -1,0 +1,16 @@
+# Makes trakr usable as a pre-commit hook in consumer repositories.
+# Users add this to their .pre-commit-config.yaml:
+#
+#   - repo: https://github.com/your-org/trakr
+#     rev: v0.1.0
+#     hooks:
+#       - id: trakr-verify
+#
+- id: trakr-verify
+  name: Verify artifact integrity with trakr
+  description: Fails the commit if any tracked artifact has drifted from the latest snapshot.
+  entry: trakr verify
+  language: python
+  pass_filenames: false
+  always_run: true
+  stages: [pre-commit, pre-push]

@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trakr"
+version = "0.1.0"
+description = "Lightweight artifact integrity and drift detection for ML/data pipelines"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Trakr contributors"},
+]
+keywords = [
+    "ml",
+    "mlops",
+    "pipeline",
+    "data-pipeline",
+    "artifacts",
+    "integrity",
+    "hashing",
+    "reproducibility",
+    "drift-detection",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: System :: Archiving",
+]
+dependencies = [
+    "typer>=0.9",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+s3 = ["boto3>=1.28"]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.5",
+    "build>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/trakr"
+Repository = "https://github.com/your-org/trakr"
+Issues = "https://github.com/your-org/trakr/issues"
+Changelog = "https://github.com/your-org/trakr/blob/main/CHANGELOG.md"
+
+[project.scripts]
+trakr = "trakr.cli.commands:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501", "B008"]  # line length handled by formatter
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
